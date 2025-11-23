@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>قائمة الطعام | هنا قهوتنا</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #4b3621;
+            --secondary-color: #d4a373;
+            --bg-color: #fcf9f4;
+            --text-color: #333;
+        }
+
+        html {
+            scroll-behavior: smooth; /* تفعيل التمرير الناعم */
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding-bottom: 40px;
+        }
+
+        /* الهيدر الرئيسي */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(5px); /* تأثير ضبابي */
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        .logo span { color: var(--secondary-color); }
+
+        .back-btn {
+            text-decoration: none;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .back-btn:hover { background-color: var(--secondary-color); }
+
+        h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin: 30px 0 20px;
+            font-size: 1.8rem;
+        }
+
+        /* شريط التنقل السريع (الجديد) */
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 10px;
+            position: sticky; /* يلتصق عند التمرير */
+            top: 70px; /* أسفل الهيدر الرئيسي */
+            background-color: var(--bg-color);
+            z-index: 90;
+        }
+
+        .nav-btn {
+            text-decoration: none;
+            background-color: #fff;
+            color: var(--primary-color);
+            padding: 8px 20px;
+            border-radius: 25px;
+            border: 1px solid var(--secondary-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .nav-btn:hover, .nav-btn:focus {
+            background-color: var(--secondary-color);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* تصميم أقسام المنيو */
+        .menu-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .menu-section {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            border: 1px solid #eee;
+            transition: 0.3s;
+            scroll-margin-top: 130px; /* مسافة لكي لا يغطي الهيدر العنوان عند الانتقال */
+        }
+
+        .menu-section:hover {
+            transform: translateY(-3px);
+            border-color: var(--secondary-color);
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .item:last-child { border-bottom: none; }
+
+        .item span:first-child {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .price-tag {
+            background-color: var(--bg-color);
+            color: var(--secondary-color);
+            font-weight: 900;
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        /* تحسين للموبايل */
+        @media (max-width: 480px) {
+            .category-nav {
+                flex-wrap: wrap;
+                gap: 10px;
+                top: 60px;
+            }
+            .nav-btn {
+                font-size: 0.85rem;
+                padding: 6px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">هنا <span>قهوتنا</span></a>
+        <a href="index.html" class="back-btn">⬅ القائمة الرئيسية</a>
+    </header>
+
+    <div class="menu-container">
+        <h1>قائمة المشروبات والحلويات</h1>
+
+        <!-- أزرار التنقل السريع -->
+        <nav class="category-nav">
+            <a href="#hot" class="nav-btn">☕ ساخنة</a>
+            <a href="#cold" class="nav-btn">🥤 باردة</a>
+            <a href="#sweets" class="nav-btn">🍰 حلويات</a>
+        </nav>
+
+        <!-- تم إضافة id="hot" لربط الزر بهذا القسم -->
+        <div id="hot" class="menu-section">
+            <h2>☕ القهوة والمشروبات الساخنة</h2>
+            <div class="item"><span>نورمال</span><span class="price-tag">7 درهم</span></div>
+            <div class="item"><span>سبيسيال</span><span class="price-tag">10 درهم</span></div>
+            <div class="item"><span>قهوة ذهب</span><span class="price-tag">8 درهم</span></div>
+            <div class="item"><span>2× إسبرسو</span><span class="price-tag">10 درهم</span></div>
+            <div class="item"><span>كابوشينو</span><span class="price-tag">10 درهم</span></div>
+            <div class="item"><span>أمريكانو</span><span class="price-tag">9 درهم</span></div>
+            <div class="item"><span>نسكافي كبير</span><span class="price-tag">10 درهم</span></div>
+            <div class="item"><span>قهوة حليب كبير</span><span class="price-tag">10 درهم</span></div>
+            <div class="item"><span>نسكافي صغير</span><span class="price-tag">7 درهم</span></div>
+            <div class="item"><span>براد أتاي</span><span class="price-tag">6 درهم</span></div>
+            <div class="item"><span>كأس أتاي</span><span class="price-tag">5 درهم</span></div>
+        </div>
+
+        <!-- تم إضافة id="cold" -->
+        <div id="cold" class="menu-section">
+            <h2>🥤 مياه معدنية</h2>
+            <div class="item"><span>ماء صغير</span><span class="price-tag">2 درهم</span></div>
+            <div class="item"><span>ماء متوسط</span><span class="price-tag">3.5 درهم</span></div>
+            <div class="item"><span>ماء كبير</span><span class="price-tag">6 درهم</span></div>
+        </div>
+
+        <!-- تم إضافة id="sweets" -->
+        <div id="sweets" class="menu-section">
+            <h2>🍰 حلويات</h2>
+            <div class="item"><span>كعاب الغزال</span><span class="price-tag">5 درهم</span></div>
+            <div class="item"><span>حرشة</span><span class="price-tag">4 درهم</span></div>
+            <div class="item"><span>مسمن</span><span class="price-tag">4 درهم</span></div>
+            <div class="item"><span>حلوى</span><span class="price-tag">2 درهم</span></div>
+            <div class="item"><span>باسطة</span><span class="price-tag">2 درهم</span></div>
+            <div class="item"><span>باسطة شوكولا</span><span class="price-tag">3 درهم</span></div>
+            <div class="item"><span>ميلكا شوكولا</span><span class="price-tag">3 درهم</span></div>
+        </div>
+    </div>
+
+</body>
+</html>
